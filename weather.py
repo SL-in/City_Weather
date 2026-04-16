@@ -7,30 +7,29 @@ from typing import Tuple, Optional, Dict
 
 load_dotenv()
 
-weather_dict: Dict[str, str] = {
-    "CLEAR": "Ясно",
-    "PARTLY_CLOUDY": "Переменная облачность",
-    "CLOUDY": "Облачно",
-    "OVERCAST": "Пасмурно",
-    "LIGHT_RAIN": "Небольшой дождь",
-    "RAIN": "Дождь",
-    "HEAVY_RAIN": "Сильный дождь",
-    "SHOWERS": "Дождевые ливни",
-    "SLEET": "Дождь со снегом",
-    "LIGHT_SNOW": "Небольшой снег",
-    "SNOW": "Снег",
-    "SNOWFALL": "Снегопад",
-    "HAIL": "Град",
-    "THUNDERSTORM": "Гроза",
-    "THUNDERSTORM_WITH_RAIN": "Гроза с дождем",
-    "THUNDERSTORM_WITH_HAIL": "Гроза с градом"
-}
-
 class WeatherService:
     def __init__(self) -> None:
         self.dadata_api_key = os.getenv('API_KEY_DADATA')
         self.dadata_secret_key = os.getenv('SECRET_KEY_DADATA')
         self.yandex_weather_api_key = os.getenv('API_KEY_YANDEX_WEATHER')
+        self.weather_dict: Dict[str, str] = {
+            "CLEAR": "Ясно",
+            "PARTLY_CLOUDY": "Переменная облачность",
+            "CLOUDY": "Облачно",
+            "OVERCAST": "Пасмурно",
+            "LIGHT_RAIN": "Небольшой дождь",
+            "RAIN": "Дождь",
+            "HEAVY_RAIN": "Сильный дождь",
+            "SHOWERS": "Дождевые ливни",
+            "SLEET": "Дождь со снегом",
+            "LIGHT_SNOW": "Небольшой снег",
+            "SNOW": "Снег",
+            "SNOWFALL": "Снегопад",
+            "HAIL": "Град",
+            "THUNDERSTORM": "Гроза",
+            "THUNDERSTORM_WITH_RAIN": "Гроза с дождем",
+            "THUNDERSTORM_WITH_HAIL": "Гроза с градом"
+        }
 
     def get_geo_city(self, city: str) -> Optional[Tuple[(float, float), str]]:
         headers = {
@@ -75,7 +74,7 @@ class WeatherService:
         if response.status_code == 200:
             data = response.json().get('data', {}).get('weatherByPoint', {}).get('now', {})
             if data:
-                return data.get('temperature'), weather_dict.get(data.get('condition'))
+                return data.get('temperature'), self.weather_dict.get(data.get('condition'))
         return None
 
 
