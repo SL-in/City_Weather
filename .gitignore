@@ -1,0 +1,10 @@
+.idea/
+.vscode/
+.gigaide/
+.venv/
+
+__pycache__/
+*.py[cod]
+
+.env
+City_Weather.iml
